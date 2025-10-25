@@ -234,7 +234,7 @@
         }
 
         .navbar.scrolled .hamburger span {
-            background-color: var(--cream);
+            background-color: var(--soft-black);
         }
 
         /* Hero Section */
@@ -1366,35 +1366,48 @@
         window.addEventListener('scroll', fadeInOnScroll);
         window.addEventListener('load', fadeInOnScroll);
 
-        // Stats Counter Animation
-        const statNumbers = document.querySelectorAll('.stat-number');
-
-        const animateCounter = function () {
-            statNumbers.forEach(stat => {
-                const target = +stat.getAttribute('data-count');
-                const increment = target / 100;
-                let current = 0;
-
-                const updateCounter = function () {
-                    if (current < target) {
+        // Optimized Stats Counter Animation
+        let statsAnimated = false;
+        
+        function animateStats() {
+            // Exit if already animated
+            if (statsAnimated) return;
+            
+            const statSection = document.querySelector('.stats');
+            if (!statSection) return;
+            
+            const rect = statSection.getBoundingClientRect();
+            const isVisible = (rect.top < window.innerHeight && rect.bottom > 0);
+            
+            // Only animate when stats section is in viewport
+            if (isVisible) {
+                statsAnimated = true;
+                const statNumbers = document.querySelectorAll('.stat-number');
+                
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    const duration = 2000; // Animation duration in ms
+                    const increment = target / (duration / 16); // 16ms per frame ~ 60fps
+                    let current = 0;
+                    
+                    const updateCounter = () => {
                         current += increment;
-                        stat.innerText = Math.ceil(current);
-                        setTimeout(updateCounter, 20);
-                    } else {
-                        stat.innerText = target;
-                    }
-                };
-
-                // Check if stat is in viewport
-                const statTop = stat.getBoundingClientRect().top;
-                if (statTop < window.innerHeight && statTop > 0) {
+                        if (current < target) {
+                            stat.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            stat.innerText = target.toLocaleString(); // Format with commas
+                        }
+                    };
+                    
                     updateCounter();
-                }
-            });
-        };
+                });
+            }
+        }
 
-        window.addEventListener('scroll', animateCounter);
-        window.addEventListener('load', animateCounter);
+        // Trigger stats animation on scroll and load
+        window.addEventListener('scroll', animateStats);
+        window.addEventListener('load', animateStats);
     </script>
 </body>
 

@@ -120,7 +120,7 @@
             z-index: 1000;
             transition: all 0.4s ease;
             padding: 15px 0;
-            border-bottom: 2px solid var(--burgundy);
+            
         }
         
         .navbar.scrolled {
@@ -178,6 +178,14 @@
             background-color: var(--cream);
             margin: 5px 0;
             transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled .hamburger span {
+            background-color: var(--soft-black);
+        }
+        
+        .hamburger span.scrolled{
+            background-color: var(--soft-black);
         }
         /* Hero Section */
         .hero {
@@ -750,6 +758,9 @@
                 transform: rotate(45deg) translate(-5px, -6px);
                 background-color: var(--soft-black);
             }
+            .hamburger span.scrolled{
+                background-color: var(--soft-black);
+            }
             
         
             
@@ -1208,7 +1219,7 @@
 
     <!-- Background Music -->
     <audio id="background-music" loop>
-        <source src="https://example.com/italian-music.mp3" type="audio/mpeg">
+        <source src="./assests/images/vibe.mp3" type="audio/mpeg">
     </audio>
 
     <script>
