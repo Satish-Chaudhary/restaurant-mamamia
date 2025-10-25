@@ -151,7 +151,7 @@
         }
         
         .navbar-menu a {
-            color: var(--soft-black);
+            color: var(--light-gray);
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s ease;
@@ -159,6 +159,9 @@
         
         .navbar-menu a:hover {
             color: var(--burgundy);
+        }
+        .navbar.scrolled .navbar-menu a {
+            color: var(--soft-black);
         }
         
         .hamburger {
@@ -168,16 +171,11 @@
         
         .hamburger span {
             display: block;
-            width: 28px;
+            width: 25px;
             height: 3px;
             background-color: var(--soft-black);
             margin: 5px 0;
-            transition: all 0.4s ease;
-            border-radius: 2px;
-        }
-        
-        .navbar.scrolled .hamburger span {
-            background-color: var(--soft-black);
+            transition: all 0.3s ease;
         }
         
         /* Hero Section */
@@ -467,290 +465,6 @@
                 margin-top: 10px;
             }
         }
-        
-        /* Enhanced Responsive Styles */
-        @media (max-width: 1400px) {
-            .container {
-                width: 92%;
-            }
-            
-            .hero-title {
-                font-size: 3.2rem;
-            }
-        }
-        
-        @media (max-width: 1200px) {
-            .container {
-                width: 95%;
-            }
-            
-            .hero-title {
-                font-size: 3rem;
-            }
-            
-            .section {
-                padding: 70px 0;
-            }
-            
-            .section-title {
-                font-size: 2.3rem;
-            }
-        }
-        
-        @media (max-width: 992px) {
-            .hero-title {
-                font-size: 2.8rem;
-            }
-            
-            .section {
-                padding: 70px 0;
-            }
-            
-            .section-title {
-                font-size: 2.2rem;
-            }
-            
-            .menu-items {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .navbar-menu {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background: linear-gradient(135deg, var(--burgundy) 0%, #6b001a 100%);
-                flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                transition: all 0.5s ease;
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
-                padding-top: 100px;
-            }
-            
-            .navbar-menu.active {
-                right: 0;
-            }
-            
-            .navbar-menu li {
-                margin: 15px 0;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .navbar-menu a {
-                display: block;
-                padding: 15px 0;
-                font-size: 1.2rem;
-                width: 100%;
-                color: var(--cream);
-            }
-            
-            .navbar-menu a:hover {
-                color: var(--gold);
-            }
-            
-            .hamburger {
-                display: block;
-                background: transparent;
-                border: none;
-                outline: none;
-                padding: 5px;
-                z-index: 1001;
-            }
-            
-            .hamburger:focus {
-                outline: none;
-            }
-            
-            .hamburger span {
-                display: block;
-                width: 28px;
-                height: 3px;
-                background-color: var(--cream);
-                margin: 5px 0;
-                transition: all 0.4s ease;
-                border-radius: 2px;
-            }
-            
-            .hamburger.active span:nth-child(1) {
-                transform: rotate(-45deg) translate(-5px, 6px);
-                background-color: var(--gold);
-            }
-            
-            .hamburger.active span:nth-child(2) {
-                opacity: 0;
-            }
-            
-            .hamburger.active span:nth-child(3) {
-                transform: rotate(45deg) translate(-5px, -6px);
-                background-color: var(--gold);
-            }
-            
-            .section {
-                padding: 60px 0;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .hero {
-                height: 50vh;
-            }
-            
-            .hero-title {
-                font-size: 2.3rem;
-            }
-            
-            .menu-categories {
-                flex-wrap: wrap;
-            }
-            
-            .category-btn {
-                padding: 8px 20px;
-                font-size: 0.9rem;
-                margin: 5px;
-            }
-            
-            .menu-items {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 20px;
-            }
-            
-            .menu-item-image {
-                height: 150px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-            
-            .section-title {
-                font-size: 1.8rem;
-            }
-            
-            .section {
-                padding: 50px 0;
-            }
-            
-            .menu-items {
-                grid-template-columns: 1fr;
-            }
-            
-            .menu-item-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .menu-item-price {
-                margin-left: 0;
-                margin-top: 10px;
-            }
-            
-            .menu-item-image {
-                height: 200px;
-            }
-            
-            .footer-content {
-                gap: 30px;
-            }
-            
-            .footer-column h3 {
-                font-size: 1.3rem;
-            }
-            
-            .navbar-logo {
-                font-size: 1.8rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 1.8rem;
-            }
-            
-            .section-title {
-                font-size: 1.6rem;
-            }
-            
-            .container {
-                padding: 0 15px;
-            }
-            
-            .navbar-logo {
-                font-size: 1.6rem;
-            }
-            
-            .navbar-menu {
-                width: 250px;
-            }
-            
-            .menu-item-title {
-                font-size: 1.2rem;
-            }
-            
-            .category-btn {
-                padding: 6px 15px;
-                font-size: 0.85rem;
-            }
-        }
-        
-        @media (max-width: 400px) {
-            .hero-title {
-                font-size: 1.6rem;
-            }
-            
-            .section-title {
-                font-size: 1.5rem;
-            }
-            
-            .menu-item-content {
-                padding: 15px;
-            }
-            
-            .menu-item-title {
-                font-size: 1.1rem;
-            }
-        }
-        
-        @media (max-width: 360px) {
-            .hero-title {
-                font-size: 1.5rem;
-            }
-            
-            .section-title {
-                font-size: 1.4rem;
-            }
-            
-            .menu-item-image {
-                height: 180px;
-            }
-        }
-        
-        /* Additional responsive enhancements for ultra-small devices */
-        @media (max-width: 320px) {
-            .hero-title {
-                font-size: 1.3rem;
-            }
-            
-            .section-title {
-                font-size: 1.2rem;
-            }
-            
-            .navbar-logo {
-                font-size: 1.4rem;
-            }
-            
-            .menu-item-content {
-                padding: 10px;
-            }
-        }
     </style>
 </head>
 <body>
@@ -799,7 +513,7 @@
                 <div class="menu-items">
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal.jpg" alt="Bruschetta" loading="lazy">
+                            <img src="./assests/images/meal.jpg" alt="Bruschetta">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -812,7 +526,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal.jpg" alt="Calamari" loading="lazy">
+                            <img src="./assests/images/meal2.jpg" alt="Calamari">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -825,7 +539,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal2.jpg" alt="Caprese" loading="lazy">
+                            <img src="./assests/images/meal3.jpg" alt="Caprese">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -844,7 +558,7 @@
                 <div class="menu-items">
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal3.jpg" alt="Carbonara" loading="lazy">
+                            <img src="./assests/images/meal4.jpg" alt="Carbonara">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -857,7 +571,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal4.jpg" alt="Bolognese" loading="lazy">
+                            <img src="./assests/images/meal4.jpg" alt="Bolognese">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -870,7 +584,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal5.jpg" alt="Alfredo" loading="lazy">
+                            <img src="./assests/images/meal5.jpg" alt="Alfredo">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -889,7 +603,7 @@
                 <div class="menu-items">
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal6.jpg" alt="Margherita" loading="lazy">
+                            <img src="./assests/images/meal6.jpg" alt="Margherita">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -902,7 +616,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal7.jpg" alt="Quattro Stagioni" loading="lazy">
+                            <img src="./assests/images/meal3.jpg" alt="Quattro Stagioni">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -915,7 +629,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal8.jpg" alt="Diavola" loading="lazy">
+                            <img src="./assests/images/meal.jpg" alt="Diavola">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -934,7 +648,7 @@
                 <div class="menu-items">
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/meal9.jpg" alt="Osso Buco" loading="lazy">
+                            <img src="./assests/images/meal7.jpg" alt="Osso Buco">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -947,7 +661,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/Desserts1.jpg" alt="Chicken Parmesan" loading="lazy">
+                            <img src="./assests/images/meal8.jpg" alt="Chicken Parmesan">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -960,7 +674,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/Desserts2.jpg" alt="Seafood Risotto" loading="lazy">
+                            <img src="./assests/images/meal9.jpg" alt="Seafood Risotto">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -979,7 +693,7 @@
                 <div class="menu-items">
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/Desserts2.jpg" alt="Tiramisu" loading="lazy">
+                            <img src="./assests/images/Desserts1.jpg" alt="Tiramisu">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -992,7 +706,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/Desserts3.jpg" alt="Panna Cotta" loading="lazy">
+                            <img src="./assests/images/Desserts2.jpg" alt="Panna Cotta">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
@@ -1005,7 +719,7 @@
                     
                     <div class="menu-item">
                         <div class="menu-item-image">
-                            <img src="./assests/images/Desserts1.jpg" alt="Cannoli" loading="lazy">
+                            <img src="./assests/images/Desserts3.jpg" alt="Cannoli">
                         </div>
                         <div class="menu-item-content">
                             <div class="menu-item-info">
