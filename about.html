@@ -178,11 +178,16 @@
         
         .hamburger span {
             display: block;
-            width: 25px;
+            width: 28px;
             height: 3px;
             background-color: var(--soft-black);
             margin: 5px 0;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
+            border-radius: 2px;
+        }
+        
+        .navbar.scrolled .hamburger span {
+            background-color: var(--soft-black);
         }
  
         /* Hero Section */
@@ -683,50 +688,70 @@
         }
 
         /* Enhanced Responsive Styles */
+        @media (max-width: 1400px) {
+            .container {
+                width: 92%;
+            }
+            
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+        
         @media (max-width: 1200px) {
             .container {
                 width: 95%;
             }
-
-            .hero-title {
-                font-size: 3.2rem;
-            }
-
-            .section {
-                padding: 70px 0;
-            }
-
-            .section-title {
-                font-size: 2.3rem;
-            }
-        }
-
-        @media (max-width: 992px) {
-            .about-content {
-                flex-direction: column;
-            }
-
+            
             .hero-title {
                 font-size: 3rem;
             }
-
+            
             .section {
                 padding: 70px 0;
             }
-
+            
             .section-title {
-                font-size: 2.2rem;
+                font-size: 2.3rem;
             }
-
+            
             .values-grid {
                 gap: 30px;
             }
-
+            
             .team-grid {
                 gap: 25px;
             }
         }
-
+        
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+        
         @media (max-width: 768px) {
             .navbar-menu {
                 position: fixed;
@@ -742,191 +767,287 @@
                 box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
                 padding-top: 100px;
             }
-
+            
             .navbar-menu.active {
                 right: 0;
             }
-
+            
             .navbar-menu li {
                 margin: 15px 0;
                 width: 100%;
                 text-align: center;
             }
-
+            
             .navbar-menu a {
                 display: block;
                 padding: 15px 0;
                 font-size: 1.2rem;
                 width: 100%;
+                color: var(--cream);
             }
-
+            
+            .navbar-menu a:hover {
+                color: var(--gold);
+            }
+            
             .hamburger {
                 display: block;
+                background: transparent;
+                border: none;
+                outline: none;
+                padding: 5px;
+                z-index: 1001;
             }
-
+            
+            .hamburger:focus {
+                outline: none;
+            }
+            
+            .hamburger span {
+                display: block;
+                width: 28px;
+                height: 3px;
+                background-color: var(--cream);
+                margin: 5px 0;
+                transition: all 0.4s ease;
+                border-radius: 2px;
+            }
+            
             .hamburger.active span:nth-child(1) {
                 transform: rotate(-45deg) translate(-5px, 6px);
                 background-color: var(--gold);
             }
-
+            
             .hamburger.active span:nth-child(2) {
                 opacity: 0;
             }
-
+            
             .hamburger.active span:nth-child(3) {
                 transform: rotate(45deg) translate(-5px, -6px);
                 background-color: var(--gold);
             }
-
+            
             .section {
                 padding: 60px 0;
             }
-
+            
             .section-title {
                 font-size: 2rem;
             }
-
+            
             .hero {
                 height: 50vh;
             }
-
+            
             .hero-title {
-                font-size: 2.5rem;
+                font-size: 2.3rem;
             }
-
+            
             .values-grid {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                gap: 25px;
-            }
-
-            .value-card {
-                padding: 30px 15px;
-            }
-
-            .team-grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
                 gap: 20px;
             }
-
+            
+            .value-card {
+                padding: 30px 15px;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 15px;
+            }
+            
             .timeline::after {
                 left: 31px;
             }
-
+            
             .timeline-item {
                 width: 100%;
                 padding-left: 70px;
                 padding-right: 25px;
             }
-
+            
             .timeline-item::after {
                 left: 21px;
             }
-
+            
             .timeline-item:nth-child(even) {
                 left: 0%;
             }
-
+            
             .timeline-item:nth-child(even)::after {
                 left: 21px;
             }
-
+            
             .timeline-content {
                 padding: 15px 20px;
             }
-
+            
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
+            
             .stat-number {
                 font-size: 2.5rem;
             }
         }
-
+        
         @media (max-width: 576px) {
             .hero-title {
                 font-size: 2rem;
             }
-
+            
             .section-title {
                 font-size: 1.8rem;
             }
-
+            
             .section {
                 padding: 50px 0;
             }
-
+            
             .values-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
             }
-
+            
             .value-card {
                 padding: 25px 15px;
             }
-
+            
             .team-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 15px;
             }
-
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0%;
+            }
+            
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
             .timeline-content {
-                padding: 15px;
+                padding: 15px 20px;
             }
-
-            .footer-content {
-                gap: 30px;
-            }
-
-            .footer-column h3 {
-                font-size: 1.3rem;
-            }
-
-            .navbar-logo {
-                font-size: 1.8rem;
-            }
-
+            
             .stats-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
-
+            
             .stat-number {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
         }
-
-        @media (max-width: 400px) {
+        
+        @media (max-width: 480px) {
             .hero-title {
                 font-size: 1.8rem;
             }
-
+            
             .section-title {
                 font-size: 1.6rem;
             }
-
+            
             .container {
                 padding: 0 15px;
             }
-
+            
             .navbar-logo {
                 font-size: 1.6rem;
             }
-
+            
             .navbar-menu {
                 width: 250px;
             }
+            
+            .value-title {
+                font-size: 1.3rem;
+            }
+            
+            .team-member-name {
+                font-size: 1.2rem;
+            }
+            
+            .timeline-date {
+                font-size: 1rem;
+            }
+            
+            .timeline-title {
+                font-size: 1.1rem;
+            }
         }
-
-        /* Additional responsive enhancements for ultra-small devices */
-        @media (max-width: 320px) {
+        
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .value-card {
+                padding: 20px 10px;
+            }
+            
+            .value-icon {
+                font-size: 2.5rem;
+            }
+            
+            .team-member-content {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 360px) {
             .hero-title {
                 font-size: 1.5rem;
             }
-
+            
             .section-title {
                 font-size: 1.4rem;
             }
-
+            
+            .value-title {
+                font-size: 1.2rem;
+            }
+            
+            .team-member-name {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Additional responsive enhancements for ultra-small devices */
+        @media (max-width: 320px) {
+            .hero-title {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
             .navbar-logo {
                 font-size: 1.4rem;
+            }
+            
+            .value-card {
+                padding: 15px 10px;
             }
         }
     </style>
@@ -965,17 +1086,12 @@
         <div class="container">
             <div class="about-content fade-in">
                 <div class="about-text">
-                    <p>Founded in 1985 by Italian immigrant Maria Rossi, Mama Mia Restaurant brings the authentic
-                        flavors of Italy to your table. Maria's passion for cooking began in her grandmother's kitchen
-                        in Naples, where she learned the secrets of traditional Italian cuisine.</p>
-                    <p>Today, our head chef and Maria's son, Antonio Rossi, continues the family legacy, using only the
-                        finest ingredients and time-honored recipes passed down through generations. Every dish is
-                        prepared with love and respect for Italian culinary traditions.</p>
-                    <p>At Mama Mia, we believe that food is more than just sustenance—it's a way to bring people
-                        together, create memories, and celebrate life's special moments.</p>
+                    <p>Founded in 1985 by Italian immigrant Maria Rossi, Mama Mia Restaurant brings the authentic flavors of Italy to your table. Maria's passion for cooking began in her grandmother's kitchen in Naples, where she learned the secrets of traditional Italian cuisine.</p>
+                    <p>Today, our head chef and Maria's son, Antonio Rossi, continues the family legacy, using only the finest ingredients and time-honored recipes passed down through generations. Every dish is prepared with love and respect for Italian culinary traditions.</p>
+                    <p>At Mama Mia, we believe that food is more than just sustenance—it's a way to bring people together, create memories, and celebrate life's special moments.</p>
                 </div>
                 <div class="about-image">
-                    <img src="./assests/images/family.webp" alt="Mama Mia Family">
+                    <img src="./assests/images/family.webp" alt="Mama Mia Family" loading="lazy">
                     <div class="image-overlay"></div>
                 </div>
             </div>
@@ -1016,26 +1132,23 @@
                         <i class="fas fa-heart"></i>
                     </div>
                     <h3 class="value-title">Passion</h3>
-                    <p class="value-description">We pour our heart into every dish, ensuring each bite reflects our love
-                        for Italian cuisine.</p>
+                    <p class="value-description">We pour our heart into every dish, ensuring each bite reflects our love for Italian cuisine.</p>
                 </div>
-
+                
                 <div class="value-card">
                     <div class="value-icon">
                         <i class="fas fa-leaf"></i>
                     </div>
                     <h3 class="value-title">Quality</h3>
-                    <p class="value-description">We source only the finest ingredients, imported directly from Italy and
-                        local organic farms.</p>
+                    <p class="value-description">We source only the finest ingredients, imported directly from Italy and local organic farms.</p>
                 </div>
-
+                
                 <div class="value-card">
                     <div class="value-icon">
                         <i class="fas fa-users"></i>
                     </div>
                     <h3 class="value-title">Family</h3>
-                    <p class="value-description">We treat every guest like family, creating a warm and welcoming
-                        atmosphere for all.</p>
+                    <p class="value-description">We treat every guest like family, creating a warm and welcoming atmosphere for all.</p>
                 </div>
             </div>
         </div>
@@ -1048,7 +1161,7 @@
             <div class="team-grid fade-in">
                 <div class="team-member">
                     <div class="team-member-image">
-                        <img src="./assests/images/team1.jpg" alt="Antonio Rossi">
+                        <img src="./assests/images/team1.jpg" alt="Antonio Rossi" loading="lazy">
                         <div class="team-overlay">
                             <div class="team-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1060,14 +1173,13 @@
                     <div class="team-member-content">
                         <h3 class="team-member-name">Antonio Rossi</h3>
                         <p class="team-member-position">Head Chef</p>
-                        <p class="team-member-bio">With over 20 years of experience, Antonio brings authentic Italian
-                            flavors to life with his innovative techniques.</p>
+                        <p class="team-member-bio">With over 20 years of experience, Antonio brings authentic Italian flavors to life with his innovative techniques.</p>
                     </div>
                 </div>
-
+                
                 <div class="team-member">
                     <div class="team-member-image">
-                        <img src="./assests/images/team2.jpg" alt="Sophia Rossi">
+                        <img src="./assests/images/team2.jpg" alt="Sophia Rossi" loading="lazy">
                         <div class="team-overlay">
                             <div class="team-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1079,14 +1191,13 @@
                     <div class="team-member-content">
                         <h3 class="team-member-name">Sophia Rossi</h3>
                         <p class="team-member-position">Restaurant Manager</p>
-                        <p class="team-member-bio">Sophia ensures every guest has an exceptional dining experience with
-                            her warm hospitality and attention to detail.</p>
+                        <p class="team-member-bio">Sophia ensures every guest has an exceptional dining experience with her warm hospitality and attention to detail.</p>
                     </div>
                 </div>
-
+                
                 <div class="team-member">
                     <div class="team-member-image">
-                        <img src="./assests/images/team3.jpg" alt="Marco Bianchi">
+                        <img src="./assests/images/team3.jpg" alt="Marco Bianchi" loading="lazy">
                         <div class="team-overlay">
                             <div class="team-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1098,14 +1209,13 @@
                     <div class="team-member-content">
                         <h3 class="team-member-name">Marco Bianchi</h3>
                         <p class="team-member-position">Sous Chef</p>
-                        <p class="team-member-bio">Marco specializes in handmade pasta and traditional Italian desserts,
-                            bringing sweetness to every meal.</p>
+                        <p class="team-member-bio">Marco specializes in handmade pasta and traditional Italian desserts, bringing sweetness to every meal.</p>
                     </div>
                 </div>
-
+                
                 <div class="team-member">
                     <div class="team-member-image">
-                        <img src="./assests/images/team4.jpg" alt="Isabella Conti">
+                        <img src="./assests/images/team4.jpg" alt="Isabella Conti" loading="lazy">
                         <div class="team-overlay">
                             <div class="team-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1117,8 +1227,7 @@
                     <div class="team-member-content">
                         <h3 class="team-member-name">Isabella Conti</h3>
                         <p class="team-member-position">Wine Sommelier</p>
-                        <p class="team-member-bio">Isabella carefully selects the perfect Italian wines to complement
-                            our dishes and enhance your dining experience.</p>
+                        <p class="team-member-bio">Isabella carefully selects the perfect Italian wines to complement our dishes and enhance your dining experience.</p>
                     </div>
                 </div>
             </div>
@@ -1134,44 +1243,39 @@
                     <div class="timeline-content">
                         <div class="timeline-date">1985</div>
                         <h3 class="timeline-title">The Beginning</h3>
-                        <p class="timeline-description">Maria Rossi opens Mama Mia Restaurant with just 10 tables and a
-                            dream to share authentic Italian cuisine.</p>
+                        <p class="timeline-description">Maria Rossi opens Mama Mia Restaurant with just 10 tables and a dream to share authentic Italian cuisine.</p>
                     </div>
                 </div>
-
+                
                 <div class="timeline-item">
                     <div class="timeline-content">
                         <div class="timeline-date">1995</div>
                         <h3 class="timeline-title">Expansion</h3>
-                        <p class="timeline-description">The restaurant expands to accommodate 50 guests, becoming a
-                            neighborhood favorite.</p>
+                        <p class="timeline-description">The restaurant expands to accommodate 50 guests, becoming a neighborhood favorite.</p>
                     </div>
                 </div>
-
+                
                 <div class="timeline-item">
                     <div class="timeline-content">
                         <div class="timeline-date">2005</div>
                         <h3 class="timeline-title">Second Generation</h3>
-                        <p class="timeline-description">Antonio Rossi takes over as head chef, bringing modern
-                            techniques while preserving traditional recipes.</p>
+                        <p class="timeline-description">Antonio Rossi takes over as head chef, bringing modern techniques while preserving traditional recipes.</p>
                     </div>
                 </div>
-
+                
                 <div class="timeline-item">
                     <div class="timeline-content">
                         <div class="timeline-date">2015</div>
                         <h3 class="timeline-title">Awards & Recognition</h3>
-                        <p class="timeline-description">Mama Mia receives "Best Italian Restaurant" award and is
-                            featured in culinary magazines.</p>
+                        <p class="timeline-description">Mama Mia receives "Best Italian Restaurant" award and is featured in culinary magazines.</p>
                     </div>
                 </div>
-
+                
                 <div class="timeline-item">
                     <div class="timeline-content">
                         <div class="timeline-date">2023</div>
                         <h3 class="timeline-title">Today</h3>
-                        <p class="timeline-description">Continuing the legacy with the same passion and commitment to
-                            authentic Italian dining.</p>
+                        <p class="timeline-description">Continuing the legacy with the same passion and commitment to authentic Italian dining.</p>
                     </div>
                 </div>
             </div>
@@ -1184,8 +1288,7 @@
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>Mama Mia Restaurant</h3>
-                    <p>Bringing authentic Italian flavors to your table since 1985. Our family recipes have been passed
-                        down through generations.</p>
+                    <p>Bringing authentic Italian flavors to your table since 1985. Our family recipes have been passed down through generations.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-facebook-f"></i></a>

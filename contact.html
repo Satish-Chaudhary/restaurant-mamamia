@@ -168,11 +168,16 @@
         
         .hamburger span {
             display: block;
-            width: 25px;
+            width: 28px;
             height: 3px;
             background-color: var(--soft-black);
             margin: 5px 0;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
+            border-radius: 2px;
+        }
+        
+        .navbar.scrolled .hamburger span {
+            background-color: var(--soft-black);
         }
         
         /* Hero Section */
@@ -451,13 +456,23 @@
         }
         
         /* Enhanced Responsive Styles */
+        @media (max-width: 1400px) {
+            .container {
+                width: 92%;
+            }
+            
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+        
         @media (max-width: 1200px) {
             .container {
                 width: 95%;
             }
             
             .hero-title {
-                font-size: 3.2rem;
+                font-size: 3rem;
             }
             
             .section {
@@ -467,11 +482,15 @@
             .section-title {
                 font-size: 2.3rem;
             }
+            
+            .contact-info {
+                gap: 30px;
+            }
         }
         
         @media (max-width: 992px) {
             .hero-title {
-                font-size: 3rem;
+                font-size: 2.8rem;
             }
             
             .section {
@@ -483,11 +502,7 @@
             }
             
             .contact-info {
-                gap: 30px;
-            }
-            
-            .info-card {
-                padding: 35px 25px;
+                gap: 25px;
             }
         }
         
@@ -496,13 +511,15 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 70%;
+                width: 280px;
                 height: 100vh;
-                background-color: var(--cream);
+                background: linear-gradient(135deg, var(--burgundy) 0%, #6b001a 100%);
                 flex-direction: column;
                 align-items: center;
-                justify-content: center;
+                justify-content: flex-start;
                 transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+                padding-top: 100px;
             }
             
             .navbar-menu.active {
@@ -511,15 +528,48 @@
             
             .navbar-menu li {
                 margin: 15px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .navbar-menu a {
+                display: block;
+                padding: 15px 0;
+                font-size: 1.2rem;
+                width: 100%;
+                color: var(--cream);
+            }
+            
+            .navbar-menu a:hover {
+                color: var(--gold);
             }
             
             .hamburger {
                 display: block;
+                background: transparent;
+                border: none;
+                outline: none;
+                padding: 5px;
                 z-index: 1001;
+            }
+            
+            .hamburger:focus {
+                outline: none;
+            }
+            
+            .hamburger span {
+                display: block;
+                width: 28px;
+                height: 3px;
+                background-color: var(--cream);
+                margin: 5px 0;
+                transition: all 0.4s ease;
+                border-radius: 2px;
             }
             
             .hamburger.active span:nth-child(1) {
                 transform: rotate(-45deg) translate(-5px, 6px);
+                background-color: var(--gold);
             }
             
             .hamburger.active span:nth-child(2) {
@@ -528,6 +578,7 @@
             
             .hamburger.active span:nth-child(3) {
                 transform: rotate(45deg) translate(-5px, -6px);
+                background-color: var(--gold);
             }
             
             .section {
@@ -538,21 +589,12 @@
                 font-size: 2rem;
             }
             
-            .contact-form {
-                padding: 30px 20px;
-            }
-            
-            .form-row {
-                flex-direction: column;
-                gap: 0;
-            }
-            
             .hero {
                 height: 50vh;
             }
             
             .hero-title {
-                font-size: 2.5rem;
+                font-size: 2.3rem;
             }
             
             .contact-info {
@@ -568,6 +610,15 @@
             .map-container {
                 height: 300px;
                 margin-bottom: 60px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
             }
         }
         
@@ -608,9 +659,21 @@
             .map-container {
                 height: 250px;
             }
+            
+            .footer-content {
+                gap: 30px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.3rem;
+            }
+            
+            .navbar-logo {
+                font-size: 1.8rem;
+            }
         }
         
-        @media (max-width: 400px) {
+        @media (max-width: 480px) {
             .hero-title {
                 font-size: 1.8rem;
             }
@@ -619,16 +682,116 @@
                 font-size: 1.6rem;
             }
             
+            .section {
+                padding: 50px 0;
+            }
+            
+            .info-card {
+                padding: 25px 15px;
+            }
+            
+            .info-icon {
+                font-size: 2.5rem;
+            }
+            
+            .info-title {
+                font-size: 1.3rem;
+            }
+            
+            .contact-form {
+                padding: 25px 15px;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                padding: 12px;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+            
+            .footer-content {
+                gap: 30px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.3rem;
+            }
+            
+            .navbar-logo {
+                font-size: 1.6rem;
+            }
+            
+            .navbar-menu {
+                width: 250px;
+            }
+            
+            .info-card {
+                padding: 20px 15px;
+            }
+            
+            .map-container {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
             .container {
                 padding: 0 15px;
             }
             
             .navbar-logo {
-                font-size: 1.5rem;
+                font-size: 1.6rem;
             }
             
             .info-card {
-                padding: 20px 15px;
+                padding: 25px 15px;
+            }
+            
+            .map-container {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .map-container {
+                height: 180px;
+            }
+        }
+        
+        /* Additional responsive enhancements for ultra-small devices */
+        @media (max-width: 320px) {
+            .hero-title {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .navbar-logo {
+                font-size: 1.4rem;
+            }
+            
+            .info-card {
+                padding: 15px 10px;
             }
         }
     </style>
