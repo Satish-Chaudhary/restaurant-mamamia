@@ -784,50 +784,79 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 280px;
+                width: 70%;
                 height: 100vh;
-                background: linear-gradient(135deg, var(--burgundy) 0%, #6b001a 100%);
+                background-color: var(--cream);
                 flex-direction: column;
                 align-items: center;
-                justify-content: flex-start;
+                justify-content: center;
                 transition: all 0.5s ease;
                 box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
                 padding-top: 100px;
             }
-
+            
             .navbar-menu.active {
                 right: 0;
             }
-
+            
             .navbar-menu li {
                 margin: 15px 0;
                 width: 100%;
                 text-align: center;
             }
-
+            
             .navbar-menu a {
                 display: block;
                 padding: 15px 0;
                 font-size: 1.2rem;
                 width: 100%;
+                color: var(--soft-black);
             }
-
+            
+            .navbar-menu a:hover {
+                color: var(--gold);
+            }
+            
             .hamburger {
                 display: block;
+                background: transparent;
+                border: none;
+                outline: none;
+                padding: 5px;
+                z-index: 1001;
             }
 
+            .hamburger:focus {
+                outline: none;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 28px;
+                height: 3px;
+                background-color: var(--cream);
+                margin: 5px 0;
+                transition: all 0.4s ease;
+                border-radius: 2px;
+            }
+            .hamburger {
+                display: block;
+                z-index: 1001;
+                color: var(--soft-black);
+            }
+            
             .hamburger.active span:nth-child(1) {
                 transform: rotate(-45deg) translate(-5px, 6px);
-                background-color: var(--gold);
+                background-color: var(--soft-black);
             }
-
+            
             .hamburger.active span:nth-child(2) {
                 opacity: 0;
             }
-
+            
             .hamburger.active span:nth-child(3) {
                 transform: rotate(45deg) translate(-5px, -6px);
-                background-color: var(--gold);
+                background-color: var(--soft-black);
             }
 
             .section {
